@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
-<meta name="theme-color" content="#ffb300" />
+<meta name="color-scheme" content="light" />
+<meta name="theme-color" content="#dff1ff" />
 <meta name="application-name" content="מה ללבוש היום" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -20,156 +20,139 @@
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root{
-    color-scheme: light dark;
-    --bg:#eef4fb; --card:#ffffff; --ink:#14213d; --muted:#5b6b82; --line:#dde7f2;
-    --accent:#f59e0b; --accent-ink:#7c4a00; --blue:#1976d2; --shadow:0 10px 30px rgba(20,50,90,.10);
-  }
-  @media (prefers-color-scheme: dark){
-    :root{ --bg:#0d1522; --card:#16233a; --ink:#eef4ff; --muted:#a7b8cf; --line:#263650; --shadow:0 10px 30px rgba(0,0,0,.35); }
+    color-scheme: light;
+    --bg:#e6f3ff; --card:#ffffff; --ink:#16324f; --muted:#5d7590; --line:#d7e7f5;
+    --accent:#ffb300; --blue:#1976d2; --shadow:0 6px 20px rgba(30,90,150,.10);
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
-  body{margin:0;font-family:"Heebo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);
+  body{margin:0;font-family:"Heebo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+    background:linear-gradient(180deg,#d9efff 0%,#eef7ff 320px,#f4faff 100%);color:var(--ink);
+    font-size:15px;line-height:1.45;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
-  main{max-width:880px;margin:0 auto;padding:22px 18px 40px;display:flex;flex-direction:column;gap:20px}
-  button{font:inherit;cursor:pointer;min-height:44px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);padding:26px}
-  h2{margin:0 0 18px;font-size:1.35rem;font-weight:800}
+  main{max-width:760px;margin:0 auto;padding:12px 12px 24px;display:flex;flex-direction:column;gap:12px}
+  button{font:inherit;cursor:pointer;min-height:40px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:16px}
+  h2{margin:0 0 10px;font-size:1.05rem;font-weight:800}
   .muted{color:var(--muted)}
 
   /* location bar */
-  .locbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-  .locname{font-size:1.5rem;font-weight:900;display:flex;align-items:center;gap:9px}
-  .locname svg{width:26px;height:26px;color:#e53935;flex:none}
-  .locstatus{color:var(--muted);font-size:.95rem;width:100%}
-  .locbtns{display:flex;gap:10px;flex-wrap:wrap;margin-inline-start:auto}
-  .pill{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;
-    padding:9px 18px;font-weight:700;display:inline-flex;align-items:center;gap:8px}
-  .pill svg{width:18px;height:18px}
+  .loccard{padding:12px 14px}
+  .locbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+  .locname{font-size:1.15rem;font-weight:900;display:flex;align-items:center;gap:6px}
+  .locname svg{width:20px;height:20px;color:#e53935;flex:none}
+  .locstatus{color:var(--muted);font-size:.82rem;width:100%}
+  .locbtns{display:flex;gap:7px;flex-wrap:wrap;margin-inline-start:auto}
+  .pill{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;
+    padding:6px 13px;font-size:.88rem;font-weight:700;display:inline-flex;align-items:center;gap:6px;min-height:38px}
+  .pill svg{width:16px;height:16px}
   .pill.primary{background:#ffb300;border-color:#ffb300;color:#4a2f00}
   .pill:active{transform:scale(.98)}
-  .searchbox{display:none;width:100%;gap:10px;flex-direction:column}
+  .searchbox{display:none;width:100%;gap:8px;flex-direction:column;margin-top:4px}
   .searchbox.open{display:flex}
-  .searchrow{display:flex;gap:10px}
-  .searchrow input{flex:1;min-height:48px;border:1.5px solid var(--line);border-radius:14px;padding:10px 16px;
-    font:inherit;font-size:1.05rem;background:var(--card);color:var(--ink);min-width:0}
-  .results{display:flex;flex-direction:column;gap:8px}
-  .results button{text-align:start;border:1px solid var(--line);background:var(--card);color:var(--ink);
-    border-radius:14px;padding:12px 16px;font-weight:600}
+  .searchrow{display:flex;gap:8px}
+  .searchrow input{flex:1;min-height:42px;border:1.5px solid var(--line);border-radius:12px;padding:8px 13px;
+    font:inherit;font-size:.95rem;background:#fff;color:var(--ink);min-width:0}
+  .results{display:flex;flex-direction:column;gap:6px}
+  .results button{text-align:start;border:1px solid var(--line);background:#fff;color:var(--ink);
+    border-radius:12px;padding:9px 13px;font-weight:600;font-size:.92rem}
 
   /* hero */
-  .hero{position:relative;overflow:hidden;border-radius:30px;padding:34px 30px 30px;color:#263238;
-    box-shadow:var(--shadow);min-height:300px}
-  .hero[data-cond="clear"]{background:linear-gradient(160deg,#fff3c4 0%,#ffd54f 45%,#ffb300 100%)}
-  .hero[data-cond="partly"]{background:linear-gradient(160deg,#e3f2fd 0%,#ffe082 70%,#ffca28 100%)}
-  .hero[data-cond="cloudy"]{background:linear-gradient(160deg,#eceff1 0%,#b0bec5 60%,#90a4ae 100%);color:#263238}
-  .hero[data-cond="rain"]{background:linear-gradient(165deg,#4a6fa5 0%,#2c4a73 55%,#1d3557 100%);color:#eaf2ff}
-  .hero[data-cond="thunder"]{background:linear-gradient(165deg,#37474f 0%,#263238 60%,#141c22 100%);color:#eceff1}
-  .hero[data-cond="fog"]{background:linear-gradient(160deg,#eceff1,#cfd8dc 60%,#b0bec5);color:#37474f}
-  .hero[data-cond="snow"]{background:linear-gradient(160deg,#ffffff,#dbeafe 60%,#bfdbfe);color:#1e3a5f}
-  .hero[data-cond="night"]{background:linear-gradient(165deg,#1a237e 0%,#283593 55%,#0d1442 100%);color:#e8eaff}
-  .hero .rays{position:absolute;inset-inline-end:-70px;top:-70px;width:300px;height:300px;opacity:.9;pointer-events:none}
+  .hero{position:relative;overflow:hidden;border-radius:22px;padding:18px 18px 16px;color:#263238;
+    box-shadow:var(--shadow)}
+  .hero[data-cond="clear"]{background:linear-gradient(160deg,#fff9d6 0%,#ffe082 55%,#ffca28 100%)}
+  .hero[data-cond="partly"]{background:linear-gradient(160deg,#e8f6ff 0%,#fff3c4 75%,#ffe082 100%)}
+  .hero[data-cond="cloudy"]{background:linear-gradient(160deg,#f4f8fb 0%,#dbe7ef 60%,#c3d5e2 100%)}
+  .hero[data-cond="rain"]{background:linear-gradient(165deg,#a8cdf0 0%,#6fa3d8 55%,#4a7fc1 100%);color:#ffffff}
+  .hero[data-cond="thunder"]{background:linear-gradient(165deg,#8fa8bf 0%,#5d7a94 60%,#42586e 100%);color:#ffffff}
+  .hero[data-cond="fog"]{background:linear-gradient(160deg,#f7fafc,#e2ebf1 60%,#cfdde8);color:#37474f}
+  .hero[data-cond="snow"]{background:linear-gradient(160deg,#ffffff,#e3f0ff 60%,#cfe6ff);color:#1e3a5f}
+  .hero[data-cond="night"]{background:linear-gradient(165deg,#5b6fc4 0%,#3d4fa3 55%,#2a3578 100%);color:#eef1ff}
+  .hero .rays{position:absolute;inset-inline-end:-60px;top:-60px;width:220px;height:220px;opacity:.85;pointer-events:none}
   .hero[data-cond="clear"] .rays,.hero[data-cond="partly"] .rays{animation:spin 60s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
   .hero .rainfx{position:absolute;inset:0;pointer-events:none;opacity:0;
-    background-image:repeating-linear-gradient(105deg,transparent 0 26px,rgba(174,214,255,.55) 26px 28px,transparent 28px 54px);
+    background-image:repeating-linear-gradient(105deg,transparent 0 26px,rgba(255,255,255,.5) 26px 28px,transparent 28px 54px);
     background-size:200% 200%}
   .hero[data-cond="rain"] .rainfx,.hero[data-cond="thunder"] .rainfx{opacity:1;animation:rainfall .55s linear infinite}
   @keyframes rainfall{from{background-position:0 -120px}to{background-position:-34px 120px}}
   @media (prefers-reduced-motion: reduce){ .hero .rays,.hero .rainfx{animation:none !important} }
   .hero-inner{position:relative;z-index:1}
-  .hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
-  .bigtemp{font-size:5.2rem;font-weight:900;line-height:1;letter-spacing:-2px}
-  .bigtemp small{font-size:2.2rem;font-weight:800}
-  .condline{font-size:1.45rem;font-weight:800;margin-top:8px}
-  .feelsline{font-size:1.08rem;font-weight:600;opacity:.85;margin-top:4px}
-  .heroicon{width:118px;height:118px;flex:none}
+  .hero-top{display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .bigtemp{font-size:3.4rem;font-weight:900;line-height:1;letter-spacing:-1.5px}
+  .bigtemp small{font-size:1.6rem;font-weight:800}
+  .condline{font-size:1.12rem;font-weight:800;margin-top:4px}
+  .feelsline{font-size:.88rem;font-weight:600;opacity:.88;margin-top:2px}
+  .heroicon{width:78px;height:78px;flex:none}
   .heroicon svg{width:100%;height:100%}
-  .wear{margin-top:26px;background:rgba(255,255,255,.78);color:#14213d;border-radius:22px;padding:22px 24px}
-  .hero[data-cond="rain"] .wear,.hero[data-cond="thunder"] .wear,.hero[data-cond="night"] .wear{background:rgba(255,255,255,.94)}
-  .wear h1{margin:0;font-size:1.9rem;font-weight:900;line-height:1.25}
-  .wear p{margin:10px 0 0;font-size:1.08rem;line-height:1.65;color:#37474f}
-  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-  .chip{display:inline-flex;align-items:center;gap:9px;background:#fff;border:1.5px solid #e3ebf5;
-    border-radius:999px;padding:9px 16px 9px 13px;font-weight:800;font-size:1rem;color:#14213d}
-  .chip .dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none}
-  .chip .dot svg{width:19px;height:19px}
+  .wear{margin-top:14px;background:rgba(255,255,255,.88);color:#16324f;border-radius:16px;padding:14px 16px}
+  .hero[data-cond="rain"] .wear,.hero[data-cond="thunder"] .wear,.hero[data-cond="night"] .wear{background:rgba(255,255,255,.95)}
+  .wear h1{margin:0;font-size:1.32rem;font-weight:900;line-height:1.3}
+  .wear p{margin:6px 0 0;font-size:.93rem;line-height:1.55;color:#3d546e}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+  .chip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1.5px solid #e3ebf5;
+    border-radius:999px;padding:5px 12px 5px 8px;font-weight:800;font-size:.88rem;color:#16324f}
+  .chip .dot{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;flex:none}
+  .chip .dot svg{width:16px;height:16px}
 
-  /* stats */
-  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-  @media(min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}}
-  .stat{border-radius:20px;padding:20px 18px;border:1px solid var(--line)}
-  .stat .k{font-size:.95rem;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:7px}
-  .stat .k svg{width:19px;height:19px}
-  .stat .v{font-size:1.9rem;font-weight:900;margin-top:6px;line-height:1.1}
-  .stat .s{font-size:.95rem;color:var(--muted);margin-top:4px;line-height:1.45}
-  .uvbadge{display:inline-block;border-radius:999px;padding:2px 12px;font-size:.92rem;font-weight:800;color:#fff;vertical-align:middle}
-  .beach{margin-top:16px;border-radius:18px;padding:16px 20px;font-size:1.08rem;font-weight:700;line-height:1.6;
+  /* stats: one row of four, even on phones */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .stat{border-radius:14px;padding:10px 8px;border:1px solid var(--line);background:#f8fcff;text-align:center}
+  .stat .k{font-size:.8rem;font-weight:700;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:4px}
+  .stat .k svg{width:15px;height:15px;flex:none}
+  .stat .v{font-size:1.3rem;font-weight:900;margin-top:3px;line-height:1.15}
+  .stat .s{font-size:.76rem;color:var(--muted);margin-top:3px;line-height:1.4}
+  .uvbadge{display:inline-block;border-radius:999px;padding:1px 9px;font-size:.76rem;font-weight:800;color:#fff;vertical-align:middle}
+  .beach{margin-top:10px;border-radius:14px;padding:10px 14px;font-size:.92rem;font-weight:700;line-height:1.5;
     background:linear-gradient(90deg,#fff8e1,#e0f2f1);color:#37474f;border:1px solid #ffe082}
-  @media (prefers-color-scheme: dark){.beach{background:linear-gradient(90deg,#3a2f10,#10302c);color:#e8f0e8;border-color:#5a4a16}}
 
-  /* hourly */
-  .hours{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-  @media(min-width:640px){.hours{grid-template-columns:repeat(4,1fr)}}
-  @media(min-width:820px){.hours{grid-template-columns:repeat(6,1fr)}}
-  .hour{text-align:center;border:1px solid var(--line);border-radius:18px;padding:16px 6px 14px}
-  .hour .t{font-weight:800;color:var(--muted)}
-  .hour .ic{width:44px;height:44px;margin:8px auto 4px}
+  /* hourly: 6 across, two rows */
+  .hours{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+  @media(min-width:640px){.hours{grid-template-columns:repeat(12,1fr)}}
+  .hour{text-align:center;border:1px solid var(--line);border-radius:13px;padding:8px 2px 7px;background:#f8fcff}
+  .hour .t{font-weight:800;color:var(--muted);font-size:.78rem}
+  .hour .ic{width:30px;height:30px;margin:4px auto 2px}
   .hour .ic svg{width:100%;height:100%}
-  .hour .tmp{font-size:1.35rem;font-weight:900}
-  .hour .meta{font-size:.85rem;color:var(--muted);margin-top:3px;line-height:1.5}
+  .hour .tmp{font-size:1rem;font-weight:900}
+  .hour .meta{font-size:.68rem;color:var(--muted);margin-top:1px;line-height:1.35}
   .hour .rainpct{color:#1976d2;font-weight:800}
 
   /* week */
   .days{display:flex;flex-direction:column}
-  .day{display:grid;grid-template-columns:86px 46px 1fr;gap:8px 14px;align-items:center;
-    padding:18px 4px;border-bottom:1px solid var(--line)}
-  .day:last-child{border-bottom:none}
-  .day .dname{font-weight:900;font-size:1.12rem}
-  .day .ddate{color:var(--muted);font-size:.9rem}
-  .day .ic{width:44px;height:44px}
+  .day{display:grid;grid-template-columns:82px 36px 1fr;gap:4px 10px;align-items:center;
+    padding:9px 2px;border-bottom:1px solid var(--line)}
+  .day:last-child{border-bottom:none;padding-bottom:2px}
+  .day:first-child{padding-top:2px}
+  .day .dname{font-weight:900;font-size:.95rem}
+  .day .ddate{color:var(--muted);font-size:.78rem;line-height:1.35}
+  .day .ic{width:34px;height:34px}
   .day .ic svg{width:100%;height:100%}
   .day .mid{min-width:0}
-  .temprow{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.12rem}
-  .tbar{flex:1;height:10px;border-radius:99px;background:var(--line);position:relative;min-width:50px}
+  .temprow{display:flex;align-items:center;gap:8px;font-weight:900;font-size:.95rem}
+  .tbar{flex:1;height:8px;border-radius:99px;background:var(--line);position:relative;min-width:40px}
   .tbar i{position:absolute;top:0;bottom:0;border-radius:99px}
-  .daymeta{display:flex;flex-wrap:wrap;gap:7px 14px;margin-top:8px;font-size:.98rem;color:var(--muted);align-items:center}
+  .daymeta{display:flex;flex-wrap:wrap;gap:3px 11px;margin-top:3px;font-size:.84rem;color:var(--muted);align-items:center}
   .daymeta .hint{font-weight:800;color:var(--ink)}
   .daymeta .rainpct{color:#1976d2;font-weight:800}
-  .beachtag{background:#00897b;color:#fff;border-radius:999px;padding:2px 12px;font-weight:800;font-size:.9rem}
+  .beachtag{background:#00897b;color:#fff;border-radius:999px;padding:1px 10px;font-weight:800;font-size:.78rem}
 
-  /* standalone */
-  .standalone{background:linear-gradient(150deg,#fff8e1,#ffecb3);border:1.5px solid #ffd54f;color:#4a2f00}
-  @media (prefers-color-scheme: dark){.standalone{background:linear-gradient(150deg,#33270a,#241b06);border-color:#8a6d1a;color:#ffe9b0}}
-  .standalone h2{font-size:1.5rem}
-  .standalone p{font-size:1.08rem;line-height:1.75;margin:0 0 14px}
-  .dlbtn{display:inline-flex;align-items:center;gap:11px;background:#f59e0b;color:#3d2700;border:none;
-    border-radius:16px;padding:16px 28px;font-size:1.18rem;font-weight:900;box-shadow:0 8px 20px rgba(245,158,11,.4)}
-  .dlbtn svg{width:24px;height:24px}
-  .dlbtn:active{transform:scale(.98)}
-  .steps{margin:20px 0 0;padding-inline-start:22px;line-height:1.9;font-size:1.03rem}
-  .toast{display:none;margin-top:16px;background:#2e7d32;color:#fff;border-radius:14px;padding:14px 18px;font-weight:700;line-height:1.6}
-  .toast.show{display:block}
-  .err{display:none;background:#ffebee;border:1.5px solid #ef9a9a;color:#7f1d1d;border-radius:18px;padding:20px;font-size:1.05rem;line-height:1.7}
-  @media (prefers-color-scheme: dark){.err{background:#3a1414;border-color:#7f2d2d;color:#ffcdd2}}
+  .err{display:none;background:#ffebee;border:1.5px solid #ef9a9a;color:#7f1d1d;border-radius:16px;padding:14px 16px;font-size:.92rem;line-height:1.55}
   .err.show{display:block}
-  .err button{margin-top:12px;background:#c62828;color:#fff;border:none;border-radius:12px;padding:11px 24px;font-weight:800}
-  .loading{padding:60px 20px;text-align:center;font-size:1.25rem;font-weight:700;color:var(--muted)}
-  .foot{text-align:center;color:var(--muted);font-size:.92rem;line-height:1.7;padding:4px 10px}
-  @media(max-width:520px){
-    main{padding:16px 13px 34px;gap:16px}
-    .card{padding:21px 18px}
-    .hero{padding:26px 20px 22px}
-    .bigtemp{font-size:4.1rem}
-    .heroicon{width:88px;height:88px}
-    .wear h1{font-size:1.55rem}
-    .day{grid-template-columns:74px 42px 1fr}
+  .err button{margin-top:9px;background:#c62828;color:#fff;border:none;border-radius:11px;padding:8px 20px;font-weight:800;font-size:.92rem}
+  .loading{padding:36px 16px;text-align:center;font-size:1.05rem;font-weight:700;color:var(--muted)}
+  .foot{text-align:center;color:var(--muted);font-size:.8rem;line-height:1.55;padding:0 8px}
+  @media(max-width:420px){
+    .bigtemp{font-size:3rem}
+    .heroicon{width:66px;height:66px}
+    .day{grid-template-columns:72px 32px 1fr}
+    .stat .v{font-size:1.15rem}
   }
 </style>
+
 </head>
 <body>
 <main>
-  <section class="card" aria-label="מיקום">
+  <section class="card loccard" aria-label="מיקום">
     <div class="locbar">
       <div class="locname">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
@@ -209,22 +192,6 @@
     <div class="loading" id="loading">טוען מזג אוויר…</div>
   </div>
 
-  <section class="card standalone" aria-label="הורדה כקובץ עצמאי">
-    <h2>האפליקציה שלך — בלי Muse, בלי חשבון</h2>
-    <p>זו אפליקציה עצמאית לגמרי: קובץ אחד שפותחים בטלפון או במחשב, והוא בעצמו בודק את המיקום שלך ומביא את מזג האוויר. הורד אותה פעם אחת, ושמור אותה אצלך — היא תעבוד בכל פתיחה, בלי שום קשר אליי.</p>
-    <button class="dlbtn" id="downloadBtn" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>
-      הורד את האפליקציה כקובץ אחד
-    </button>
-    <div class="toast" id="dlToast">הקובץ ירד. פתח אותו מתיקיית ההורדות — ומשם אפשר להוסיף אותו למסך הבית כמו אפליקציה רגילה.</div>
-    <ol class="steps">
-      <li>לחץ על כפתור ההורדה ושמור את הקובץ בטלפון.</li>
-      <li>פתח את הקובץ מההורדות — הוא ייפתח בדפדפן ויבקש רשות מיקום. אשר, וההמלצה תהיה לפי המקום שאתה נמצא בו.</li>
-      <li>כדי שיופיע כמו אפליקציה: באנדרואיד (כרום) לחץ על תפריט שלוש הנקודות ואז „הוספה למסך הבית“. באייפון (ספארי) לחץ על כפתור השיתוף ואז „הוסף למסך הבית“.</li>
-      <li>צריך אינטרנט כדי להביא מזג אוויר עדכני — חוץ מזה, שום דבר: בלי חשבון ובלי התחברות.</li>
-      <li>כבר הוספת קיצור למסך הבית עם לוגו ישן? מחק אותו והוסף מחדש — עכשיו יופיע אייקון של שמש וענן. ואם מהקישור הנתונים לא מתעדכנים, פתח את הקובץ שהורדת — שם העדכון החי עובד.</li>
-    </ol>
-  </section>
 
   <p class="foot">ההמלצה מכוונת אליך: בחורף שכבה חמה יותר, בקיץ הכי קל ומאוורר.<br>נתוני מזג אוויר: Open-Meteo · שמות מקומות: OpenStreetMap</p>
 </main>
@@ -466,8 +433,7 @@
         state.showingSnapshot = true;
         render(SNAPSHOT, false);
         $("errText").textContent = "לא הצלחתי לעדכן את מזג האוויר כרגע, אז אני מציג את הנתונים " +
-          "האחרונים שנשמרו באפליקציה (מ־" + savedLabel() + "). בדוק שיש אינטרנט ולחץ „נסה שוב“. " +
-          "אם פתחת מהקישור וזה חוזר על עצמו — הורד את הקובץ למטה ופתח אותו ישירות מהטלפון, שם העדכון החי עובד.";
+          "האחרונים שנשמרו באפליקציה (מ־" + savedLabel() + "). בדוק שיש אינטרנט ולחץ „נסה שוב“.";
       } else if (!state.live){
         state.lat = state.okLat; state.lon = state.okLon; state.name = state.okName;
         $("placeName").textContent = state.okName;
@@ -552,14 +518,14 @@
 
     /* stats */
     html += '<section class="card" aria-label="נתוני היום"><h2>היום במספרים</h2><div class="stats">';
-    html += stat("קרינת UV היום", '<span style="color:' + uv.color + '">' + (Math.round(daily.uv_index_max[0] * 10) / 10) + '</span>',
+    html += stat("UV היום", '<span style="color:' + uv.color + '">' + (Math.round(daily.uv_index_max[0] * 10) / 10) + '</span>',
       '<span class="uvbadge" style="background:' + uv.color + '">' + uv.label + '</span> עכשיו: ' +
       (uvNow != null ? Math.round(uvNow * 10) / 10 : "—"),
       '<circle cx="50" cy="50" r="20" fill="#FFC107"/><g stroke="#FF8F00" stroke-width="8" stroke-linecap="round"><path d="M50 6v12M50 82v12M6 50h12M82 50h12M19 19l8 8M73 73l8 8M81 19l-8 8M27 73l-8 8"/></g>');
     html += stat("סיכוי לגשם", r(daily.precipitation_probability_max[0] || 0) + "%",
-      isRainCode(cur.weather_code) ? "יורד גשם עכשיו" : "המקסימום להיום",
+      isRainCode(cur.weather_code) ? "יורד גשם עכשיו" : "מקסימום היום",
       '<path d="M50 8c14 20 26 34 26 50a26 26 0 1 1-52 0c0-16 12-30 26-50z" fill="#42A5F5"/>');
-    html += stat("רוח", r(cur.wind_speed_10m) + ' <span style="font-size:1rem">קמ״ש</span>',
+    html += stat("רוח", r(cur.wind_speed_10m) + ' <span style="font-size:.75rem">קמ״ש</span>',
       cur.wind_speed_10m >= 28 ? "רוח חזקה" : cur.wind_speed_10m >= 16 ? "רוח מורגשת" : "רוח קלה",
       '<g stroke="#26A69A" stroke-width="8" stroke-linecap="round" fill="none"><path d="M14 38h48a12 12 0 1 0-12-12M8 58h62a12 12 0 1 1-12 12"/></g>');
     html += stat("לחות", r(cur.relative_humidity_2m) + "%",
@@ -699,30 +665,6 @@
       });
   }
 
-  /* ---------- download as one standalone file ---------- */
-  function downloadStandalone(){
-    var clone = document.documentElement.cloneNode(true);
-    var content = clone.querySelector("#content");
-    if (content) content.innerHTML = '<div class="loading">טוען מזג אוויר…</div>';
-    var toast = clone.querySelector("#dlToast");
-    if (toast) toast.classList.remove("show");
-    var err = clone.querySelector("#errBox");
-    if (err) err.classList.remove("show");
-    var pn = clone.querySelector("#placeName");
-    if (pn) pn.textContent = DEFAULT.name;
-    var ls = clone.querySelector("#locStatus");
-    if (ls) ls.textContent = "מציג מיד לפי שפירא, תל אביב, ובודק את המיקום שלך ברקע…";
-    var html = "<!doctype html>\n" + clone.outerHTML;
-    var blob = new Blob([html], { type: "text/html;charset=utf-8" });
-    var a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "מה-ללבוש-היום.html";
-    document.body.appendChild(a);
-    a.click();
-    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 4000);
-    $("dlToast").classList.add("show");
-  }
-
   /* ---------- wire up ---------- */
   $("gpsBtn").addEventListener("click", function(){ state.manual = false; requestGeo(true); });
   $("refreshBtn").addEventListener("click", function(){
@@ -737,7 +679,6 @@
   });
   $("cityGo").addEventListener("click", searchCity);
   $("cityInput").addEventListener("keydown", function(e){ if (e.key === "Enter") searchCity(); });
-  $("downloadBtn").addEventListener("click", downloadStandalone);
   document.addEventListener("visibilitychange", function(){
     if (!document.hidden && state.data) load(state.lat, state.lon, state.name);
   });
