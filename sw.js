@@ -3,7 +3,7 @@
    stale page when the network is available: navigations and the manifest
    are network-first, icons are cache-first, and live weather requests
    (cross-origin) always go straight to the network. */
-var CACHE = "what-to-wear-v1";
+var CACHE = "what-to-wear-v2";
 var SHELL = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", function (event) {
@@ -62,6 +62,37 @@ self.addEventListener("fetch", function (event) {
         caches.open(CACHE).then(function (cache) { cache.put(req, copy); });
         return res;
       });
+    })
+  );
+});
+
+/* Push notifications from the app server (07:00, 16:00, 20:00 Israel time). */
+self.addEventListener("push", function (event) {
+  var data = {};
+  try { data = event.data ? event.data.json() : {}; } catch (e) { /* plain text push */ }
+  var title = data.title || "מה ללבוש היום 👕";
+  event.waitUntil(
+    self.registration.showNotification(title, {
+      body: data.body || "פתח את האפליקציה לראות מה ללבוש לפי מזג האוויר.",
+      icon: "icon-192.png",
+      badge: "icon-192.png",
+      dir: "rtl",
+      lang: "he",
+      tag: "what-to-wear",
+      data: { url: data.url || "./" }
+    })
+  );
+});
+
+self.addEventListener("notificationclick", function (event) {
+  event.notification.close();
+  var url = (event.notification.data && event.notification.data.url) || "./";
+  event.waitUntil(
+    clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (list) {
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].url.indexOf("what-to-wear") >= 0 && "focus" in list[i]) return list[i].focus();
+      }
+      return clients.openWindow(url);
     })
   );
 });
