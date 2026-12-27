@@ -671,8 +671,8 @@
   }
 
   /* ---------- push notifications (server sends at 07:00, 16:00, 20:00) ---------- */
-  var PUSH_API = "";
-  var VAPID_PUBLIC_KEY = "";
+  var PUSH_API = "https://what-to-wear-server.vercel.app";
+  var VAPID_PUBLIC_KEY = "BFG5CK14Cwkq62CMbmmb7UHbGTH-ek0ej3cDCXLt5236ZoPVUlcpO0QRdSPz4ERmgcDpOq3ozPl_pQs6WX2NdZQ";
   function pushSupported(){
     return PUSH_API && VAPID_PUBLIC_KEY && "serviceWorker" in navigator &&
       "PushManager" in window && "Notification" in window;
